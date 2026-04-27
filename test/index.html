@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>سينما النجوم</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <nav id="navbar">
+    <div class="logo">🎬 سينما <span>النجوم</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#movies">الأفلام</a></li>
+      <li><a href="#showtimes">مواعيد العرض</a></li>
+      <li><a href="#offers">العروض</a></li>
+      <li><a href="#booking">حجز تذكرة</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>🎥 مرحباً بك في سينما النجوم</h1>
+      <p>استمتع بأفضل الأفلام العالمية والعربية على أحدث الشاشات</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="scrollToSection('booking')">🎟️ احجز تذكرتك الآن</button>
+        <button class="btn btn-outline" onclick="scrollToSection('movies')">🍿 شاهد الأفلام</button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="movies-section" id="movies">
+    <h2 class="section-title">🎬 أحدث الأفلام</h2>
+
+   
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="🔍 ابحث عن فيلم..." oninput="filterMovies()" />
+      <select id="genreFilter" onchange="filterMovies()">
+        <option value="all">كل التصنيفات</option>
+        <option value="أكشن">أكشن</option>
+        <option value="إثارة">إثارة</option>
+        <option value="خيال علمي">خيال علمي</option>
+        <option value="دراما">دراما</option>
+        <option value="كوميدي">كوميدي</option>
+      </select>
+    </div>
+
+    <div class="movies-grid" id="moviesGrid"></div>
+  </section>
+
+ 
+  <section class="showtimes-section" id="showtimes">
+    <h2 class="section-title">🕐 مواعيد العرض اليوم</h2>
+    <div class="times-grid" id="timesGrid"></div>
+  </section>
+
+  
+  <section class="offers-section" id="offers">
+    <h2 class="section-title">🎁 عروضنا المميزة</h2>
+    <div class="offers-grid" id="offersGrid"></div>
+  </section>
+
+  
+  <section class="booking-section" id="booking">
+    <h2 class="section-title">🎟️ احجز تذكرتك</h2>
+    <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+      <select id="movieSelect" required>
+        <option value="">🎬 اختر الفيلم</option>
+      </select>
+      <select id="timeSelect" required>
+        <option value="">🕐 اختر الموعد</option>
+        <option>10:00 صباحاً</option>
+        <option>01:00 ظهراً</option>
+        <option>04:00 عصراً</option>
+        <option>07:00 مساءً</option>
+        <option>10:00 مساءً</option>
+      </select>
+      <select id="hallSelect" required>
+        <option value="">🏛️ اختر القاعة</option>
+        <option>القاعة 1 - عادي</option>
+        <option>القاعة 2 - VIP</option>
+        <option>القاعة 3 - IMAX</option>
+      </select>
+      <input type="number" id="ticketCount" min="1" max="10" placeholder="🪑 عدد التذاكر" required />
+      <input type="text" id="userName" placeholder="👤 الاسم الكامل" required />
+      <input type="tel" id="userPhone" placeholder="📱 رقم الهاتف" required />
+      <button type="submit" class="btn btn-primary">✅ تأكيد الحجز</button>
+    </form>
+
+    <!-- Booking Result -->
+    <div class="booking-result" id="bookingResult"></div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">📞 تواصل معنا</h2>
+    <div class="contact-cards">
+      <div class="contact-card">📍 العنوان: شارع النجوم، القاهرة</div>
+      <div class="contact-card">📞 الهاتف: 01000000000</div>
+      <div class="contact-card">📧 البريد: info@cinema-stars.com</div>
+      <div class="contact-card">🕐 أوقات العمل: 9 صباحاً - 12 منتصف الليل</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="social-icons">
+      <span title="فيسبوك">📘</span>
+      <span title="انستجرام">📸</span>
+      <span title="تويتر">🐦</span>
+      <span title="يوتيوب">▶️</span>
+    </div>
+    <div class="footer-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#movies">الأفلام</a>
+      <a href="#offers">العروض</a>
+      <a href="#booking">الحجز</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+    <p>© 2025 سينما النجوم — جميع الحقوق محفوظة 🎬</p>
+  </footer>
+
+  <!-- Scroll To Top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
